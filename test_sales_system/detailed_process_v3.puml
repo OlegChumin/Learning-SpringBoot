@@ -1,0 +1,106 @@
+@startuml
+
+' -- Отключаем тему, чтобы настройки цвета точно применялись --
+' !theme blueprint
+
+' -- Настройка цветов и линий --
+skinparam pageBackgroundColor #000000
+skinparam backgroundColor #000000
+skinparam defaultFontColor #00FF00
+skinparam componentBorderColor #00FF00
+skinparam componentFontColor #00FF00
+skinparam arrowColor #00FF00
+skinparam arrowFontColor #00FF00
+skinparam arrowThickness 2
+skinparam noteBackgroundColor #000000
+skinparam noteBorderColor #00FF00
+skinparam noteFontColor #00FF00
+
+' -- Параметры для компоновки --
+top to bottom direction
+skinparam linetype ortho
+skinparam componentStyle rectangle
+skinparam componentMargin 40
+skinparam wrapWidth 80  ' Автоматический перенос текста
+
+' -- Создаём «ядро» (Order Service) в отдельном блоке --
+rectangle "Core" as core {
+  component "Order Service" as OS #223311
+
+  note right of OS
+    **Order Service**
+
+    Функции:
+    - Создание и управление заказами
+    - Хранение информации о заказах
+
+    Взаимодействие:
+    - User Service (проверка пользователя)
+    - Product Service (проверка товаров)
+    - Payment Service (проведение платежей)
+    - Notification Service (уведомления)
+  end note
+}
+
+' -- Создаём блок «внешних» сервисов --
+rectangle "External" as ext {
+  component "User Service" as US #112233
+  note right of US
+    **User Service**
+
+    Функции:
+    - Регистрация, аутентификация
+    - Управление профилем
+
+    Взаимодействие:
+    - Order Service → проверка пользователя
+  end note
+
+  component "Product/Inventory Service" as PS #331122
+  note right of PS
+    **Product/Inventory Service**
+
+    Функции:
+    - Управление каталогом
+    - Проверка наличия товаров
+    - Обновление инвентаря
+
+    Взаимодействие:
+    - Принимает запросы от Order Service
+  end note
+
+  component "Payment Service" as PayS #442244
+  note right of PayS
+    **Payment Service**
+
+    Функции:
+    - Обработка платежей
+    - Возврат статуса транзакции
+
+    Взаимодействие:
+    - Вызывается Order Service
+    - Возвращает статус оплаты
+  end note
+
+  component "Notification Service" as NS #224455
+  note right of NS
+    **Notification Service**
+
+    Функции:
+    - Отправка уведомлений (email, SMS, push)
+    - Логирование уведомлений
+
+    Взаимодействие:
+    - Принимает сигналы от Order Service
+    - Или Payment Service
+  end note
+}
+
+' -- Связи между сервисами --
+OS --> US : Проверка аутентификации
+OS --> PS : Запрос наличия товара
+OS --> PayS : Инициация платежа
+PayS --> OS : Статус транзакции
+OS --> NS : Уведомление
+
+@enduml

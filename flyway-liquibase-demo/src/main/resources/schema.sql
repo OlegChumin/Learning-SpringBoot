@@ -1,0 +1,2 @@
+CREATE SCHEMA IF NOT EXISTS schema_flyway;
+CREATE SCHEMA IF NOT EXISTS schema_liquibase;

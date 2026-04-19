@@ -1,0 +1,71 @@
+@startuml
+!theme blueprint
+left to right direction
+skinparam linetype ortho
+skinparam componentStyle rectangle
+
+' Определяем компоненты в порядке слева направо
+component "User Service" as US
+component "Product/Inventory Service" as PS
+component "Order Service" as OS
+component "Payment Service" as PayS
+component "Notification Service" as NS
+
+note bottom of US
+  Функции:
+  - Регистрация и аутентификация
+  - Управление профилем
+
+  Взаимодействие:
+  - Order Service обращается для проверки пользователя
+end note
+
+note bottom of PS
+  Функции:
+  - Управление каталогом
+  - Проверка наличия товаров
+  - Обновление инвентаря
+
+  Взаимодействие:
+  - Запросы от Order Service
+end note
+
+note bottom of OS
+  Функции:
+  - Создание и управление заказами
+  - Хранение информации о заказах
+
+  Взаимодействие:
+  - User Service (проверка пользователя)
+  - Product Service (проверка товаров)
+  - Payment Service (проведение платежей)
+  - Notification Service (уведомления)
+end note
+
+note bottom of PayS
+  Функции:
+  - Обработка платежей
+  - Возврат статуса транзакции
+
+  Взаимодействие:
+  - Вызывается Order Service
+  - Возвращает статус оплаты
+end note
+
+note bottom of NS
+  Функции:
+  - Отправка уведомлений (email, SMS, push)
+  - Логирование уведомлений
+
+  Взаимодействие:
+  - Получает сигналы от Order Service или Payment Service
+end note
+
+' Определяем связи между сервисами
+OS --> US : Проверка аутентификации
+OS --> PS : Запрос наличия товара
+OS --> PayS : Инициация платежа
+PayS --> OS : Статус транзакции
+OS --> NS : Уведомление
+
+@enduml

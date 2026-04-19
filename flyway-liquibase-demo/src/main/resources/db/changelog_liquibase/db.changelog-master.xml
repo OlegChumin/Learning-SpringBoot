@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Это базовый Liquibase changelog, содержащий один пустой changeSet.
+
+  xmlns — основное пространство имён Liquibase для описания миграций
+  xmlns:xsi — пространство имён для XML Schema
+  xsi:schemaLocation — путь к XSD-схеме, по которой валидируется структура changelog
+
+  changeSet:
+    id="noop"         — уникальный идентификатор набора изменений
+    author="oleg"     — имя автора
+    runAlways="false" — указывает, что этот changeSet выполняется один раз (по умолчанию)
+
+  Этот changeSet ничего не делает, он просто нужен, чтобы Liquibase не упал при старте,
+  пока нет реальных миграций.
+-->
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+     https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.4.xsd">
+
+    <changeSet id="noop" author="oleg" runAlways="false">
+        <comment>Initial empty changeSet to prevent Liquibase crash</comment>
+    </changeSet>
+
+</databaseChangeLog>
+

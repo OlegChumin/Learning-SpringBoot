@@ -1,0 +1,83 @@
+C:\Users\Oleg_Chumin>docker pull mysql
+Using default tag: latest
+latest: Pulling from library/mysql
+328ba678bf27: Pull complete
+f3f5ff008d73: Pull complete
+dd7054d6d0c7: Pull complete
+70b5d4e8750e: Pull complete
+cdc4a7b43bdd: Pull complete
+3e9c0b61a8f3: Pull complete
+806a08b6c085: Pull complete
+021b2cebd832: Pull complete
+ad31ba45b26b: Pull complete
+0d4c2bd59d1c: Pull complete
+148dcef42e3b: Pull complete
+Digest: sha256:f496c25da703053a6e0717f1d52092205775304ea57535cc9fcaa6f35867800b
+Status: Downloaded newer image for mysql:latest
+docker.io/library/mysql:latest
+
+C:\Users\Oleg_Chumin>docker run --name mysql -e MYSQL_ROOT_PASSWORD=01601 -p 3306:3306 -d mysql:latest
+43e018c0f05961da036d44a96cd7982f024463adbb9dffbd95221dfd57639e4f
+
+C:\Users\Oleg_Chumin>
+
+Return low-level information on Docker objects
+PS C:\Users\Oleg_Chumin\IdeaProjects\DistributedPrintedBooksLibrary> docker ps
+Copyright (c) 2000, 2023, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql>
+mysql> CREATE DATABASE IF NOT EXISTS library;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE library
+Database changed
+mysql> CREATE TABLE books (
+    ->   id INT NOT NULL AUTO_INCREMENT,
+    ->   title VARCHAR(255) NOT NULL,
+    ->   author VARCHAR(255) NOT NULL,
+    ->   year INT NOT NULL,
+    ->   PRIMARY KEY (id)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE User (
+    ->   id INT NOT NULL AUTO_INCREMENT,
+    ->   first_name VARCHAR(255) NOT NULL,
+    ->   last_name VARCHAR(255) NOT NULL,
+    ->   email VARCHAR(255) NOT NULL,
+    ->   password VARCHAR(255) NOT NULL,
+    ->   PRIMARY KEY (id)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE LibraryOwner (
+    ->   id INT NOT NULL AUTO_INCREMENT,
+    ->   first_name VARCHAR(255) NOT NULL,
+    ->   last_name VARCHAR(255) NOT NULL,
+    ->   email VARCHAR(255) NOT NULL,
+    ->   password VARCHAR(255) NOT NULL,
+    ->   library_name VARCHAR(255) NOT NULL,
+    ->   address VARCHAR(255) NOT NULL,
+    ->   phone_number VARCHAR(255) NOT NULL,
+    ->   PRIMARY KEY (id)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SHOW TABLES;
++-------------------+
+| Tables_in_library |
++-------------------+
+| LibraryOwner      |
+| User              |
+| books             |
++-------------------+
+3 rows in set (0.00 sec)
+
+mysql>
+

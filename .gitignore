@@ -1,0 +1,68 @@
+# Gradle projects
+**/.gradle/
+**/build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# spring-remember is a Maven project.
+/spring-remember/gradle/
+
+# Maven projects
+**/target/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+!**/gradle/wrapper/gradle-wrapper.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+replay_pid*
+
+# Logs
+*.log
+**/logs/
+
+# Local environment
+.env
+.env.*
+!**/.env.example
+application-local.properties
+application-*.local.properties
+
+# IntelliJ IDEA
+**/.idea/
+*.iws
+*.iml
+*.ipr
+**/out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# Eclipse / STS
+**/.apt_generated/
+.classpath
+.factorypath
+.project
+**/.settings/
+.springBeans
+**/.sts4-cache/
+**/bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+# NetBeans
+**/nbproject/private/
+**/nbbuild/
+**/dist/
+**/nbdist/
+**/.nb-gradle/
+
+# VS Code
+**/.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

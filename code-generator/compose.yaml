@@ -1,0 +1,11 @@
+services:
+  code-generator:
+    build:
+      context: .              # <-- корень проекта, где лежит pom.xml
+      dockerfile: Dockerfile  # <-- файл Dockerfile в этом же корне
+    container_name: code-generator
+    ports:
+      - "8090:8090"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    restart: unless-stopped

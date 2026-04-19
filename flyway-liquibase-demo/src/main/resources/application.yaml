@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: flyway-liquibase-demo  # Название приложения (может отображаться в логах, actuator, etc.)
+  sql:
+    init:
+      mode: always           # Выполнять schema.sql при старте
+      encoding: UTF-8        # Укажем кодировку явно (если вдруг CRLF в Windows)
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/demo  # JDBC-URL подключения к БД PostgreSQL
+    username: user                               # Имя пользователя (из docker-compose)
+    password: password                           # Пароль (из docker-compose)
+    driver-class-name: org.postgresql.Driver     # Класс драйвера PostgreSQL
+
+  jpa:
+    hibernate:
+      ddl-auto: none  # Hibernate НЕ будет сам создавать или изменять схему (всё делаем через миграции)
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect  # Диалект SQL под PostgreSQL
+        default_schema: schema_flyway  # По умолчанию JPA будет использовать схему schema_flyway
+
+  flyway:
+    enabled: true  # Включаем Flyway — он будет выполнять миграции в schema_flyway
+    locations: classpath:db/migration_flyway  # Путь к SQL-миграциям Flyway в ресурсах
+    schemas: schema_flyway  # Схема, в которой будут созданы таблицы и применены миграции
+    default-schema: schema_flyway  # Устанавливает schema_flyway как текущую схему при запуске миграций
+
+  liquibase:
+    enabled: true  # Также включаем Liquibase — он будет применять миграции в schema_liquibase
+    change-log: classpath:db/changelog_liquibase/db.changelog-master.xml  # Основной XML-файл, содержащий список changelog'ов
+    default-schema: schema_liquibase  # Liquibase будет создавать таблицы и применять миграции в schema_liquibase
+
+server:
+  port: 8090  # Порт, на котором будет запущен embedded Tomcat
